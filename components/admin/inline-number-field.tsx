@@ -35,7 +35,7 @@ export function InlineNumberField({ id, field, value, label, prefix, placeholder
   }
 
   return (
-    <div className="relative w-24">
+    <div className={`relative ${prefix ? 'w-32' : 'w-20'}`}>
       {prefix ? (
         <span
           aria-hidden="true"
@@ -58,7 +58,7 @@ export function InlineNumberField({ id, field, value, label, prefix, placeholder
         onKeyDown={(event) => {
           if (event.key === 'Enter') event.currentTarget.blur()
         }}
-        className={`${adminInput} h-9 tabular-nums ${prefix ? 'pl-6' : ''}`}
+        className={`${adminInput} h-9 tabular-nums ${prefix ? 'pl-7' : ''}`}
       />
     </div>
   )

@@ -1,15 +1,15 @@
 import Link from 'next/link'
 import { UserButton } from '@clerk/nextjs'
-import { ArrowLeft, Leaf } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
+import { BrandLogo } from '@/components/brand-logo'
 
 export function AdminHeader({ name }: { name: string }) {
   return (
     <header className="sticky top-3 z-40 mx-auto w-full max-w-6xl px-3 sm:px-6">
       <div className="glass-green-strong flex items-center justify-between gap-3 rounded-full py-2 pr-2 pl-5">
         <div className="flex min-w-0 items-center gap-2.5 text-emerald-50">
-          <Leaf className="size-5 shrink-0 text-emerald-200" aria-hidden="true" />
           <div className="min-w-0 leading-tight">
-            <p className="truncate font-serif text-lg font-medium">Abunto</p>
+            <BrandLogo variant="admin" />
             <p className="hidden truncate text-xs text-emerald-100/70 sm:block">
               Panel de administración
             </p>

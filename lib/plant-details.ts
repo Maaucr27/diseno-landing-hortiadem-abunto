@@ -188,21 +188,21 @@ export const INITIAL_PLANT_DETAILS: Record<string, PlantDetail> = {
         id: 'maceta-3',
         label: 'Maceta 3.5 pulg',
         description: 'Ejemplar de 3 años, diámetro aprox. 5 cm.',
-        price: 35,
+        price: 17500,
         stock: 'Disponible',
       },
       {
         id: 'maceta-5',
         label: 'Maceta 5 pulg',
         description: 'Ejemplar maduro, forma de estrella bien definida.',
-        price: 58,
+        price: 29000,
         stock: 'Pocas unidades',
       },
       {
         id: 'coleccion',
         label: 'Ejemplar Floración',
         description: 'Planta desarrollada con botones florales amarillos.',
-        price: 95,
+        price: 47500,
         stock: 'Pieza única',
       },
     ],
@@ -277,14 +277,14 @@ export const INITIAL_PLANT_DETAILS: Record<string, PlantDetail> = {
         id: 'maceta-4',
         label: 'Maceta 4 pulg',
         description: 'Roseta compacta de 7 a 9 cm de diámetro.',
-        price: 28,
+        price: 14000,
         stock: 'Disponible',
       },
       {
         id: 'maceta-6',
         label: 'Maceta 6 pulg',
         description: 'Ejemplar desarrollado con pruina intacta.',
-        price: 45,
+        price: 22500,
         stock: 'Pocas unidades',
       },
     ],
@@ -413,7 +413,7 @@ export function buildDefaultPlantDetail(plant: {
   price: number | null
   stock: number
 }): PlantDetail {
-  const basePrice = plant.price ?? 45
+  const basePrice = plant.price ?? 22500
   const badge =
     plant.category === 'Rosa del Desierto'
       ? 'Edición Coleccionista'

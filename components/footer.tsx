@@ -1,4 +1,5 @@
-import { Clock, Mail, MapPin, Phone, Sprout } from 'lucide-react'
+import { Clock, Mail, MapPin, Phone } from 'lucide-react'
+import { BrandLogo } from '@/components/brand-logo'
 
 const contacts = [
   { icon: MapPin, label: 'Cebror de Salitre, Buenos Aires, Puntarenas, Costa Rica' },
@@ -17,12 +18,7 @@ export function Footer() {
 
       <div className="glass-green mx-auto grid max-w-5xl gap-10 rounded-[2rem] p-8 sm:p-12 md:grid-cols-2">
         <div>
-          <div className="flex items-center gap-2">
-            <Sprout className="size-6 text-emerald-300" aria-hidden="true" />
-            <span className="font-serif text-3xl font-semibold tracking-tight">
-              Hortiadem <span className="text-emerald-300 italic">Abunto</span>
-            </span>
-          </div>
+          <BrandLogo variant="footer" />
           <p className="mt-4 max-w-sm text-pretty text-emerald-50/75">
             Vivero boutique de rosas del desierto, cactos de colección, suculentas y orquídeas.
             Visítanos y elige tu próxima planta en persona.

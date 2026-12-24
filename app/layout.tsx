@@ -3,6 +3,8 @@ import type { Metadata, Viewport } from 'next'
 import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
 import './globals.css'
 import WhatsAppButton from '@/components/whatsapp-button'
+import { SiteSettingsProvider } from '@/components/site-settings-provider'
+import { getSiteSettings } from '@/lib/queries'
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
@@ -52,20 +54,24 @@ const CLERK_PUBLISHABLE_KEY =
   process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ||
   'pk_test_Y2xlcmsuaG9ydGlhZGVtLWFidW50by5kZXYk'
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const siteSettings = await getSiteSettings()
+
   return (
     <html lang="es" className={`${dmSans.variable} ${cormorant.variable}`}>
       <body className="font-sans antialiased">
-        <ClerkProvider
-          publishableKey={CLERK_PUBLISHABLE_KEY}
-          appearance={{ variables: { colorPrimary: '#047857' } }}
-        >
-          {children}
-        </ClerkProvider>
+        <SiteSettingsProvider initialSettings={siteSettings}>
+          <ClerkProvider
+            publishableKey={CLERK_PUBLISHABLE_KEY}
+            appearance={{ variables: { colorPrimary: '#047857' } }}
+          >
+            {children}
+          </ClerkProvider>
+        </SiteSettingsProvider>
         <WhatsAppButton />
       </body>
     </html>

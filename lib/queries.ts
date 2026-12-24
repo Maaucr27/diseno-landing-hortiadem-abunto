@@ -1,13 +1,17 @@
 import { cache } from 'react'
-import { asc, eq } from 'drizzle-orm'
+import { asc, desc, eq } from 'drizzle-orm'
 import { auth } from '@clerk/nextjs/server'
 import { db } from '@/lib/db'
-import { favorites, plants } from '@/lib/db/schema'
+import { events, favorites, plants, siteSettings } from '@/lib/db/schema'
 import type { LightLevel, Product, WaterLevel } from '@/lib/products'
+import type { NurseryEvent } from '@/lib/events'
+import { DEFAULT_SITE_SETTINGS, type SiteSettings } from '@/lib/site-settings'
 import {
   getInMemoryAdminPlants,
+  getInMemoryEvents,
   getInMemoryFavorites,
   getInMemoryProducts,
+  getInMemorySiteSettings,
 } from '@/lib/db/memory-store'
 
 export const getProducts = cache(async (): Promise<Product[]> => {
@@ -70,3 +74,80 @@ export async function getFavoritePlantIds(): Promise<string[]> {
     return []
   }
 }
+
+function mapEventRow(row: any): NurseryEvent {
+  return {
+    id: row.id,
+    title: row.title,
+    category: row.category ?? 'Evento',
+    description: row.description,
+    startDate: row.startDate,
+    startTime: row.startTime,
+    duration: row.duration,
+    location: row.location,
+    locationUrl: row.locationUrl ?? null,
+    image: row.image ?? null,
+    price: typeof row.price === 'number' ? row.price : null,
+    capacity: row.capacity ?? null,
+    ctaLabel: row.ctaLabel ?? null,
+    isFeatured: Boolean(row.isFeatured),
+    isActive: row.isActive !== false,
+    sortOrder: typeof row.sortOrder === 'number' ? row.sortOrder : 0,
+    createdAt: row.createdAt ? new Date(row.createdAt) : new Date(),
+  }
+}
+
+export const getPublicEvents = cache(async (): Promise<NurseryEvent[]> => {
+  if (process.env.DATABASE_URL) {
+    try {
+      const rows = await db
+        .select()
+        .from(events)
+        .where(eq(events.isActive, true))
+        .orderBy(desc(events.isFeatured), asc(events.startDate), asc(events.startTime))
+      if (rows) return rows.map(mapEventRow)
+    } catch (err) {
+      console.warn('[AI Studio] Database getPublicEvents error, falling back to memory store:', err)
+    }
+  }
+  return getInMemoryEvents(true)
+})
+
+export async function getAdminEvents(): Promise<NurseryEvent[]> {
+  if (process.env.DATABASE_URL) {
+    try {
+      const rows = await db
+        .select()
+        .from(events)
+        .orderBy(desc(events.isFeatured), asc(events.startDate), asc(events.startTime))
+      if (rows) return rows.map(mapEventRow)
+    } catch (err) {
+      console.warn('[AI Studio] Database getAdminEvents error, falling back to memory store:', err)
+    }
+  }
+  return getInMemoryEvents(false)
+}
+
+export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
+  if (process.env.DATABASE_URL) {
+    try {
+      const [row] = await db
+        .select()
+        .from(siteSettings)
+        .where(eq(siteSettings.id, 'default'))
+        .limit(1)
+      if (row) {
+        return {
+          logoUrl: row.logoUrl ?? null,
+          logoAlt: row.logoAlt ?? DEFAULT_SITE_SETTINGS.logoAlt,
+          brandName: row.brandName ?? DEFAULT_SITE_SETTINGS.brandName,
+          brandHighlight: row.brandHighlight ?? DEFAULT_SITE_SETTINGS.brandHighlight,
+          showBrandText: row.showBrandText !== false,
+        }
+      }
+    } catch (err) {
+      console.warn('[AI Studio] Database getSiteSettings error, falling back to memory store:', err)
+    }
+  }
+  return getInMemorySiteSettings()
+})

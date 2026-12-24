@@ -25,7 +25,7 @@ function field(formData: FormData, key: string) {
 function parseInteger(raw: string) {
   if (!/^\d+$/.test(raw)) return null
   const value = Number(raw)
-  return Number.isSafeInteger(value) && value <= 1_000_000 ? value : null
+  return Number.isSafeInteger(value) && value <= 100_000_000 ? value : null
 }
 
 function isValidImage(url: string) {

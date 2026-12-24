@@ -2,12 +2,14 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Menu, Sprout, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { AuthControls } from '@/components/auth-controls'
+import { BrandLogo } from '@/components/brand-logo'
 
 const links = [
   { href: '/#colecciones', label: 'Colecciones' },
   { href: '/#plantas', label: 'Plantas' },
+  { href: '/#eventos', label: 'Eventos' },
   { href: '/#contacto', label: 'Contacto' },
 ]
 
@@ -24,10 +26,7 @@ export function Navbar() {
           href="/"
           className="flex items-center gap-2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-200"
         >
-          <Sprout className="size-5 text-emerald-300" aria-hidden="true" />
-          <span className="font-serif text-xl leading-none font-semibold tracking-tight">
-            Hortiadem <span className="text-emerald-300 italic">Abunto</span>
-          </span>
+          <BrandLogo variant="navbar" />
         </Link>
 
         <ul className="hidden items-center gap-1 md:flex">
