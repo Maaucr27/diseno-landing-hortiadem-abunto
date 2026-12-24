@@ -1,4 +1,5 @@
-import { Boxes, DollarSign, PackageX, Sprout } from 'lucide-react'
+import { Banknote, Boxes, PackageX, Sprout } from 'lucide-react'
+import { formatCRC } from '@/lib/currency'
 
 type Plant = { price: number | null; stock: number }
 
@@ -9,8 +10,8 @@ export function InventoryStats({ plants }: { plants: Plant[] }) {
 
   const stats = [
     { label: 'Plantas en catálogo', value: plants.length.toString(), icon: Sprout },
-    { label: 'Unidades en stock', value: units.toLocaleString('es'), icon: Boxes },
-    { label: 'Valor del inventario', value: `$${value.toLocaleString('es')}`, icon: DollarSign },
+    { label: 'Unidades en stock', value: units.toLocaleString('es-CR'), icon: Boxes },
+    { label: 'Valor del inventario', value: formatCRC(value), icon: Banknote },
     { label: 'Agotadas', value: outOfStock.toString(), icon: PackageX },
   ]
 

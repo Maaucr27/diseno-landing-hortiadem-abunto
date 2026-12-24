@@ -67,9 +67,9 @@ function PriceField({ plant }: { plant: EditablePlant }) {
       id={plant.id}
       field="price"
       value={plant.price}
-      prefix="$"
+      prefix="₡"
       placeholder="Consulta"
-      label={`Precio de ${plant.name}`}
+      label={`Precio de ${plant.name} en colones`}
     />
   )
 }

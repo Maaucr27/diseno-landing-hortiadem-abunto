@@ -5,13 +5,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Check, Droplets, MessageCircle, Plus, Sun } from 'lucide-react'
 import { FavoriteButton } from '@/components/favorite-button'
+import { formatCRC } from '@/lib/currency'
 import type { Product } from '@/lib/products'
-
-const priceFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  maximumFractionDigits: 0,
-})
 
 export function ProductCard({
   product,
@@ -82,7 +77,7 @@ export function ProductCard({
               product.price === null ? 'text-lg' : 'text-2xl'
             }`}
           >
-            {product.price === null ? 'A pedido' : priceFormatter.format(product.price)}
+            {product.price === null ? 'A pedido' : formatCRC(product.price)}
           </span>
 
           {product.action === 'add' ? (

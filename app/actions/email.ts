@@ -1,6 +1,7 @@
 'use server'
 
 import { getAdminUser } from '@/lib/admin'
+import { formatCRC } from '@/lib/currency'
 import { sendEmail } from '@/lib/resend'
 
 export type EmailActionResult = {
@@ -110,7 +111,7 @@ export async function sendReservationEmail(params: {
           <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 12px; margin: 15px 0;">
             <p style="margin: 0; font-weight: bold; font-size: 18px; color: #a7f3d0;">${plantName}</p>
             <p style="margin: 5px 0 0; color: #fff;">Presentación: ${sizeLabel}</p>
-            <p style="margin: 5px 0 0; font-size: 16px; color: #fde68a;">Total: $${price} USD</p>
+            <p style="margin: 5px 0 0; font-size: 16px; color: #fde68a;">Total: ${formatCRC(price)} CRC</p>
           </div>
           <p>Nos pondremos en contacto contigo dentro de las próximas 24 horas para coordinar la entrega o el envío protegido.</p>
           <p style="font-size: 13px; color: #a7f3d0; margin-top: 25px;">— Equipo de Hortiadem Abunto</p>

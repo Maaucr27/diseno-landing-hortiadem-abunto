@@ -2,13 +2,8 @@
 
 import { useId, useState } from 'react'
 import { Check, ShoppingBag } from 'lucide-react'
+import { formatCRC } from '@/lib/currency'
 import type { PlantSize } from '@/lib/plant-details'
-
-const priceFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  maximumFractionDigits: 0,
-})
 
 export function PurchasePanel({ sizes }: { sizes: PlantSize[] }) {
   const groupName = useId()
@@ -20,7 +15,7 @@ export function PurchasePanel({ sizes }: { sizes: PlantSize[] }) {
             id: 'estandar',
             label: 'Presentación Estándar',
             description: 'Ejemplar cultivado en el vivero',
-            price: 45,
+            price: 22500,
             stock: 'Disponible',
           },
         ]
@@ -37,9 +32,15 @@ export function PurchasePanel({ sizes }: { sizes: PlantSize[] }) {
     <div className="flex flex-col gap-6">
       <div>
         <p className="text-sm text-emerald-100/70">Precio</p>
-        <p className="font-serif text-6xl leading-none font-semibold text-white tabular-nums">
-          {priceFormatter.format(selected.price)}
-          <span className="ml-2 font-sans text-base font-normal text-emerald-100/70">USD</span>
+        <p className="font-serif text-5xl leading-none font-semibold text-white tabular-nums sm:text-6xl">
+          {selected.price > 0 ? (
+            <>
+              {formatCRC(selected.price)}
+              <span className="ml-2 font-sans text-base font-normal text-emerald-100/70">CRC</span>
+            </>
+          ) : (
+            <span className="text-4xl">A consultar</span>
+          )}
         </p>
       </div>
 
@@ -73,7 +74,7 @@ export function PurchasePanel({ sizes }: { sizes: PlantSize[] }) {
               </span>
               <span className="flex shrink-0 flex-col items-end">
                 <span className="font-medium text-white tabular-nums">
-                  {priceFormatter.format(size.price)}
+                  {size.price > 0 ? formatCRC(size.price) : 'A consultar'}
                 </span>
                 <span className="text-xs text-emerald-300">{size.stock}</span>
               </span>

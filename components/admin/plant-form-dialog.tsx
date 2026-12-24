@@ -246,7 +246,7 @@ export function PlantFormDialog({ plant, trigger }: Props) {
               </Select>
             </FormField>
             <div className="grid grid-cols-2 gap-4">
-              <FormField id="price" label="Precio base" hint="Vacío = a consulta">
+              <FormField id="price" label="Precio base (₡ CRC)" hint="Vacío = a consulta">
                 <Input
                   id="price"
                   name="price"
@@ -255,7 +255,7 @@ export function PlantFormDialog({ plant, trigger }: Props) {
                   min={0}
                   step={1}
                   defaultValue={plant?.price ?? ''}
-                  placeholder="48"
+                  placeholder="24000"
                   className={adminInput}
                 />
               </FormField>
@@ -406,14 +406,14 @@ export function PlantFormDialog({ plant, trigger }: Props) {
             <FormField
               id="sizesRaw"
               label="Presentaciones / Tamaños de Compra"
-              hint="Formato por línea: Nombre | Precio | Descripción | Stock"
+              hint="Formato por línea: Nombre | Precio en colones (₡) | Descripción | Stock"
               className="sm:col-span-2"
             >
               <Textarea
                 id="sizesRaw"
                 name="sizesRaw"
                 defaultValue={defaultSizesRaw}
-                placeholder="Maceta 6 pulg | 48 | Ejemplar joven, caudex en formación | Disponible&#10;Maceta 8 pulg | 86 | Caudex marcado y ramificación | Pocas unidades&#10;Ejemplar Adulto | 180 | Planta de 5 años, floración abundante | Pieza única"
+                placeholder="Maceta 6 pulg | 24000 | Ejemplar joven, caudex en formación | Disponible&#10;Maceta 8 pulg | 43000 | Caudex marcado y ramificación | Pocas unidades&#10;Ejemplar Adulto | 90000 | Planta de 5 años, floración abundante | Pieza única"
                 className={`${adminTextarea} h-28 text-xs font-mono`}
               />
             </FormField>
